@@ -1,0 +1,15 @@
+{
+  "tokenizer_class": "QuarkTokenizer",
+  "auto_map": {
+    "AutoTokenizer": [
+      "tokenization_quark.QuarkTokenizer",
+      null
+    ]
+  },
+  "bos_token": "<|bos|>",
+  "eos_token": "<|eos|>",
+  "pad_token": "<|pad|>",
+  "unk_token": "<|pad|>",
+  "model_max_length": 8192,
+  "clean_up_tokenization_spaces": false
+}

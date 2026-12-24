@@ -1,0 +1,53 @@
+{
+  "architectures": [
+    "QuarkForCausalLM"
+  ],
+  "model_type": "quark",
+  "auto_map": {
+    "AutoConfig": "configuration_quark.QuarkConfig",
+    "AutoModelForCausalLM": "modeling_quark.QuarkForCausalLM"
+  },
+  "torch_dtype": "bfloat16",
+  "default_loops": 3,
+  "tie_word_embeddings": true,
+  "vocab_size": 49152,
+  "d_model": 1152,
+  "n_prelude": 4,
+  "n_core": 8,
+  "n_coda": 4,
+  "n_head": 18,
+  "n_kv_head": 6,
+  "attn_every": 3,
+  "attn_indexing": "global",
+  "slot_ram_slots": 16,
+  "slot_conv_kernel": 4,
+  "slot_chunk_size": 64,
+  "d_ff_outer": 2816,
+  "d_core_shared": 1024,
+  "n_rooms": 4,
+  "n_benches_per_room": 4,
+  "n_free_benches_per_room": 1,
+  "d_bench": 256,
+  "context_ema_decay": 0.9,
+  "dynamic_layer_gate": true,
+  "layer_gate_init_bias": 1.5,
+  "layer_skip_threshold": 0.05,
+  "max_loops": 4,
+  "loop_valve_init": 0.0,
+  "mtp_steps": 4,
+  "max_seq": 8192,
+  "rms_eps": 1e-05,
+  "pad_token_id": 0,
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "byte_open_id": 6,
+  "byte_close_id": 7,
+  "byte_offset_id": 16,
+  "tie_embeddings": true,
+  "room_names": [
+    "coding",
+    "logic",
+    "tools",
+    "language"
+  ]
+}
