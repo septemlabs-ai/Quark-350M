@@ -23,7 +23,7 @@ def main() -> None:
             "content": 'Classify this support request into strict raw JSON with keys "route" and "priority": "Production worker keeps OOMing on 8K sequences."',
         }
     ]
-    input_ids = tokenizer.apply_chat_template(messages, return_tensors="pt").to(device)
+    input_ids = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt").to(device)
     result = model.generate_mtp4(input_ids, max_new_tokens=128, n_loops=3)
     print("Output:", tokenizer.decode(result["new_tokens"], skip_special_tokens=True))
     print(f"MTP-4 mean tokens/pass: {result['mean_tokens_per_pass']:.3f}")

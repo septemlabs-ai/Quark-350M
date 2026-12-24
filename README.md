@@ -77,7 +77,7 @@ messages = [
         "content": "Write a Python function `topological_sort(graph: dict[str, list[str]]) -> list[str]` that raises ValueError on cycles.",
     }
 ]
-input_ids = tokenizer.apply_chat_template(messages, return_tensors="pt").to(model.device)
+input_ids = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt").to(model.device)
 
 res = model.generate_mtp4(input_ids, max_new_tokens=384, n_loops=3)
 print(tokenizer.decode(res["new_tokens"], skip_special_tokens=True))

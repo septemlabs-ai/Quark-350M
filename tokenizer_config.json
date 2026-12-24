@@ -1,15 +1,13 @@
 {
-  "tokenizer_class": "QuarkTokenizer",
-  "auto_map": {
-    "AutoTokenizer": [
-      "tokenization_quark.QuarkTokenizer",
-      null
-    ]
-  },
+  "add_bos_token": true,
+  "add_eos_token": false,
+  "add_prefix_space": false,
   "bos_token": "<|bos|>",
   "eos_token": "<|eos|>",
   "pad_token": "<|pad|>",
   "unk_token": "<|pad|>",
+  "clean_up_tokenization_spaces": false,
   "model_max_length": 8192,
-  "clean_up_tokenization_spaces": false
+  "tokenizer_class": "PreTrainedTokenizerFast",
+  "chat_template": "{{ '<|bos|>' }}{% for msg in messages %}{% set content = msg['content'] | trim %}{% if content %}{% if msg['role'] == 'system' %}{{ 'System: ' + content + '\\n\\n' }}{% elif msg['role'] == 'user' %}{{ 'User: ' + content + '\\n\\n' }}{% elif msg['role'] in ['tool', 'tool_result', 'observation'] %}{{ '[TOOL_RESULT]\\n' + content + '\\n\\n' }}{% elif msg['role'] == 'assistant' %}{{ 'Assistant: ' + content + '<|eos|>\\n\\n' }}{% endif %}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ 'Assistant: ' }}{% endif %}"
 }

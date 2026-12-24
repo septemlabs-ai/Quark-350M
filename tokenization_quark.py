@@ -6,7 +6,10 @@ from pathlib import Path
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
-import torch
+try:
+    import torch
+except ImportError:
+    torch = None  # type: ignore[assignment]
 from tokenizers import Tokenizer
 from transformers import BatchEncoding, PreTrainedTokenizer
 
@@ -156,7 +159,7 @@ class QuarkTokenizer(PreTrainedTokenizer):
         strip_byte_markers: bool = True,
         **kwargs: Any,
     ) -> str:
-        if isinstance(token_ids, torch.Tensor):
+        if (torch is not None and isinstance(token_ids, torch.Tensor)):
             flat = token_ids.detach().cpu().view(-1).tolist()
         elif isinstance(token_ids, int):
             flat = [token_ids]
