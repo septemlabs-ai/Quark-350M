@@ -519,7 +519,7 @@ class _QuarkCachedRunner:
         self.model = model
         self.cfg = model.config
         self.device = model.embed.weight.device
-        self.dtype = model.embed.weight.dtype if self.device.type == "cuda" else torch.float32
+        self.dtype = model.embed.weight.dtype
         self._packed_core = [
             _PackedModularFFN(layer.ffn, dtype=self.dtype)
             for layer in model.core
